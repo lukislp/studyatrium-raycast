@@ -104,11 +104,11 @@
     "@raycast/utils": "^2.3.3"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.2.6",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "fast-check": "4.11.0",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "build": "ray build",
