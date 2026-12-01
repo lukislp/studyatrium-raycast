@@ -117,5 +117,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
+  "overrides": {
+    "cross-spawn": "^7.1.0"
+  },
   "version": "1.2.2"
 }
