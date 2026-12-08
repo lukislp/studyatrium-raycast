@@ -2,9 +2,9 @@
 
 (formerly StudyLife)
 
-[![CI](https://github.com/lukislp/studylife-raycast/actions/workflows/ci.yml/badge.svg)](https://github.com/lukislp/studylife-raycast/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/lukislp/studylife-raycast/badge)](https://scorecard.dev/viewer/?uri=github.com/lukislp/studylife-raycast) [![CodeQL](https://github.com/lukislp/studylife-raycast/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/lukislp/studylife-raycast/security/code-scanning)
-[![Release](https://img.shields.io/github/v/release/lukislp/studylife-raycast)](https://github.com/lukislp/studylife-raycast/releases)
-[![License: AGPL-3.0](https://img.shields.io/github/license/lukislp/studylife-raycast)](LICENSE)
+[![CI](https://github.com/lukislp/studyatrium-raycast/actions/workflows/ci.yml/badge.svg)](https://github.com/lukislp/studyatrium-raycast/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/lukislp/studyatrium-raycast/badge)](https://scorecard.dev/viewer/?uri=github.com/lukislp/studyatrium-raycast) [![CodeQL](https://github.com/lukislp/studyatrium-raycast/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/lukislp/studyatrium-raycast/security/code-scanning)
+[![Release](https://img.shields.io/github/v/release/lukislp/studyatrium-raycast)](https://github.com/lukislp/studyatrium-raycast/releases)
+[![License: AGPL-3.0](https://img.shields.io/github/license/lukislp/studyatrium-raycast)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6)](https://www.typescriptlang.org/)
 
 Control your [StudyAtrium](https://github.com/lukislp/studylife) focus timer from Raycast and the
