@@ -39,4 +39,19 @@ describe("parseBerlinNaive", () => {
     // 2026-09-17T00:30 Berlin (CEST, UTC+2) is 2026-09-16T22:30 UTC.
     expect(parseBerlinNaive("2026-09-17T00:30:00")).toBe(Date.parse("2026-09-16T22:30:00.000Z"));
   });
+
+  it("returns NaN instead of throwing for years beyond the JS Date range", () => {
+    // Arbitrary text such as "275760-09-13T00:00:00" parses to numbers whose instant (or whose
+    // offset lookup, one DST correction away) lies outside +-8.64e15 ms; Intl.DateTimeFormat then
+    // threw "RangeError: Invalid time value" instead of reporting an unparseable reading.
+    expect(parseBerlinNaive("275760-09-13T00:00:00")).toBeNaN();
+    expect(parseBerlinNaive("275760-09-13T23:00:00")).toBeNaN();
+    expect(parseBerlinNaive("9999999-01-01")).toBeNaN();
+    expect(parseBerlinNaive("-9999999-01-01T00:00:00")).toBeNaN();
+  });
+
+  it("returns NaN for text whose parts are not numbers", () => {
+    expect(parseBerlinNaive("")).toBeNaN();
+    expect(parseBerlinNaive("a-b-cTx:y:z")).toBeNaN();
+  });
 });
