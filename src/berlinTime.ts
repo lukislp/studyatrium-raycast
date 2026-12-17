@@ -59,10 +59,19 @@ export function berlinWallClockIso(ms: number): string {
   return `${p.year}-${pad(p.month)}-${pad(p.day)}T${pad(p.hour)}:${pad(p.minute)}:${pad(p.second)}`;
 }
 
+/** The ECMAScript Date range: +-8.64e15 ms around the epoch. Outside it `new Date(ms)` is an
+ *  Invalid Date and Intl.DateTimeFormat throws a RangeError instead of returning anything. */
+const MAX_DATE_MS = 8_640_000_000_000_000;
+
+function isValidInstant(ms: number): boolean {
+  return Number.isFinite(ms) && Math.abs(ms) <= MAX_DATE_MS;
+}
+
 /** Europe/Berlin's UTC offset, in minutes, at a given instant (positive = ahead of UTC, so +60
  *  CET / +120 CEST). Found via a real Intl lookup rather than a fixed table, so it stays correct
  *  across DST transitions without maintenance. */
 function offsetMinutesAt(ms: number): number {
+  if (!isValidInstant(ms)) return NaN;
   const p = partsAt(ms);
   const asUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
   return Math.round((asUtc - ms) / 60_000);
@@ -76,13 +85,20 @@ function offsetMinutesAt(ms: number): number {
  * Works by reading the string's numbers as if they were UTC, then correcting by Berlin's offset
  * at that instant, with one extra correction pass in case the first guess landed on the other
  * side of a DST transition (only matters within the transition's own hour, twice a year).
+ *
+ * Contract: total over arbitrary text. Anything that is not a wall-clock reading representable as
+ * a JS Date (unparseable parts, or a year beyond +-275760 so that the instant, or the offset
+ * lookup at it, falls outside the Date range) yields NaN and never throws.
  */
+
 export function parseBerlinNaive(naive: string): number {
   const [datePart, timePart] = naive.split("T");
   const [y, m, d] = (datePart ?? "").split("-").map(Number);
   const [hh, mm, ss] = (timePart ?? "").split(":").map(Number);
   if (y === undefined || m === undefined || d === undefined) return NaN;
   const asIfUtc = Date.UTC(y, m - 1, d, hh ?? 0, mm ?? 0, ss ?? 0);
+  if (!isValidInstant(asIfUtc)) return NaN;
   const firstGuess = asIfUtc - offsetMinutesAt(asIfUtc) * 60_000;
-  return asIfUtc - offsetMinutesAt(firstGuess) * 60_000;
+  const result = asIfUtc - offsetMinutesAt(firstGuess) * 60_000;
+  return isValidInstant(result) ? result : NaN;
 }
