@@ -23,11 +23,15 @@ export default function CoursePickerList() {
   const { data, isLoading, error, revalidate } = usePromise(async () => {
     try {
       const client = await getClient();
-      const [timer, metrics] = await Promise.all([client.getTimerState(), client.getMetricsSummary()]);
-      return { connected: true as const, timer, metrics };
+      const [timer, metrics, courses] = await Promise.all([
+        client.getTimerState(),
+        client.getMetricsSummary(),
+        client.getCourses(),
+      ]);
+      return { connected: true as const, timer, metrics, courses };
     } catch (err) {
       if (err instanceof NotConnectedError) {
-        return { connected: false as const, timer: undefined, metrics: undefined };
+        return { connected: false as const, timer: undefined, metrics: undefined, courses: undefined };
       }
       throw err;
     }
@@ -90,7 +94,7 @@ export default function CoursePickerList() {
     );
   }
 
-  const goals = goalCourses(data?.metrics);
+  const goals = goalCourses(data?.metrics, data?.courses ?? []);
 
   return (
     <List isLoading={isLoading} searchBarPlaceholder="Pick a course to start a focus session for...">

@@ -67,8 +67,7 @@ before.
 Starting a session offers **which course** it is for: the courses you have an open, dated goal
 for (`Metrics.GetSummary`'s `upcomingCourseGoals`, the same small, already-sorted subset
 studylife-vscode's picker uses - not a separate `CourseGoals.GetAll` call), plus a "Browse all
-courses..." escape hatch to the full ~60-course catalogue (`Courses.GetAll`) for a course tracked
-without a deadline. The same two-tier source backs Add Note's course field.
+courses..." escape hatch to the full list of active courses (`Courses.GetAll`, archived courses hidden) for a course tracked`nwithout a deadline. With server 5.0.0 and later, a user without an active study programme gets an empty`nlist, which the views explain instead of showing blank. The same two-tier source backs Add Note's course field.
 
 The picker is offered only while the timer is **stopped**. Changing the course of a session
 already under way would silently re-attribute time already spent, and that history feeds
