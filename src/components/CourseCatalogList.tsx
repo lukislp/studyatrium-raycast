@@ -1,11 +1,16 @@
-// The full course catalogue (~60 entries), reached one click away from CoursePickerList's
-// open-goal shortlist. Its own List rather than an ActionPanel.Submenu: sixty items are better
+// The full list of active (non-archived) courses, reached one click away from CoursePickerList's
+// open-goal shortlist. Its own List rather than an ActionPanel.Submenu: dozens of items are better
 // served by a searchable, scrollable view than a flyout menu.
 import { Action, ActionPanel, Icon, List, useNavigation } from "@raycast/api";
 import { usePromise } from "@raycast/utils";
 import type { Course } from "../api";
 import { getClient } from "../client";
-import { catalogCourses } from "../coursePicker";
+import {
+  NO_ACTIVE_PROGRAMME_DESCRIPTION,
+  NO_ACTIVE_PROGRAMME_TITLE,
+  catalogCourses,
+  hasNoActiveProgramme,
+} from "../coursePicker";
 import StartSessionForm from "./StartSessionForm";
 
 interface CourseCatalogListProps {
@@ -23,6 +28,18 @@ export default function CourseCatalogList({ onPick }: CourseCatalogListProps) {
     return (
       <List>
         <List.EmptyView icon={Icon.Warning} title="Could not load courses" description={error.message} />
+      </List>
+    );
+  }
+
+  if (!isLoading && data && hasNoActiveProgramme(data)) {
+    return (
+      <List>
+        <List.EmptyView
+          icon={Icon.Book}
+          title={NO_ACTIVE_PROGRAMME_TITLE}
+          description={NO_ACTIVE_PROGRAMME_DESCRIPTION}
+        />
       </List>
     );
   }

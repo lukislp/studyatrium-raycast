@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Course, MetricsSummary } from "../src/api";
-import { catalogCourses, goalCourses } from "../src/coursePicker";
+import { catalogCourses, goalCourses, hasNoActiveProgramme } from "../src/coursePicker";
 
 describe("goalCourses", () => {
   it("returns the metrics summary's open-goal courses, filtered to a numeric courseId", () => {
@@ -58,5 +58,36 @@ describe("catalogCourses", () => {
   it("is the escape hatch for a course with no open goal - not filtered to any goal subset", () => {
     const courses: Course[] = [{ id: 99, name: "Elective with no deadline" }];
     expect(catalogCourses(courses)).toEqual(courses);
+  });
+});
+
+describe("archived courses (server 5.0.0)", () => {
+  const courses: Course[] = [
+    { id: 100001, name: "Active" },
+    { id: 100002, name: "Archived", archivedAt: "2026-12-01T00:00:00Z" },
+    { id: 100003, name: "Null archivedAt", archivedAt: null },
+  ];
+
+  it("catalogCourses hides archived courses", () => {
+    expect(catalogCourses(courses).map((c) => c.id)).toEqual([100001, 100003]);
+  });
+
+  it("goalCourses drops goals of archived or unknown courses when the course list is given", () => {
+    const metrics: MetricsSummary = {
+      upcomingCourseGoals: [
+        { courseId: 100001, courseName: "Active", targetDate: "2026-12-20", daysLeft: 2 },
+        { courseId: 100002, courseName: "Archived", targetDate: "2026-12-20", daysLeft: 2 },
+        { courseId: 7, courseName: "Pre-5.0.0 id", targetDate: "2026-12-20", daysLeft: 2 },
+      ],
+    };
+    expect(goalCourses(metrics, courses).map((g) => g.courseId)).toEqual([100001]);
+    expect(goalCourses(metrics)).toHaveLength(3);
+  });
+
+  it("hasNoActiveProgramme is true for an empty or all-archived list, false otherwise", () => {
+    expect(hasNoActiveProgramme([])).toBe(true);
+    expect(hasNoActiveProgramme(undefined)).toBe(true);
+    expect(hasNoActiveProgramme([courses[1]!])).toBe(true);
+    expect(hasNoActiveProgramme(courses)).toBe(false);
   });
 });

@@ -8,7 +8,13 @@ import { Action, ActionPanel, Form, Icon, Toast, popToRoot, showToast } from "@r
 import { usePromise } from "@raycast/utils";
 import type { Course } from "./api";
 import { NotConnectedError, getClient } from "./client";
-import { catalogCourses, goalCourses } from "./coursePicker";
+import {
+  NO_ACTIVE_PROGRAMME_DESCRIPTION,
+  NO_ACTIVE_PROGRAMME_TITLE,
+  catalogCourses,
+  goalCourses,
+  hasNoActiveProgramme,
+} from "./coursePicker";
 
 export default function AddNote() {
   const [submitting, setSubmitting] = useState(false);
@@ -17,7 +23,7 @@ export default function AddNote() {
     try {
       const client = await getClient();
       const [metrics, courses] = await Promise.all([client.getMetricsSummary(), client.getCourses()]);
-      return { connected: true as const, goals: goalCourses(metrics), courses: catalogCourses(courses) };
+      return { connected: true as const, goals: goalCourses(metrics, courses), courses: catalogCourses(courses) };
     } catch (err) {
       if (err instanceof NotConnectedError) {
         return { connected: false as const, goals: [], courses: [] as Course[] };
@@ -80,6 +86,9 @@ export default function AddNote() {
         </ActionPanel>
       }
     >
+      {!isLoading && data && hasNoActiveProgramme(data.courses) && (
+        <Form.Description title={NO_ACTIVE_PROGRAMME_TITLE} text={NO_ACTIVE_PROGRAMME_DESCRIPTION} />
+      )}
       <Form.TextField id="title" title="Title" placeholder="Optional short title" />
       <Form.TextArea id="content" title="Content" placeholder="Write your note..." />
       <Form.Dropdown id="courseId" title="Course" defaultValue="" storeValue={false}>

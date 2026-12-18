@@ -12,6 +12,8 @@ export interface Course {
   color?: string;
   icon?: string;
   semester?: number;
+  /** Set once the course is archived; the server refuses new sessions, notes and goals for it. */
+  archivedAt?: string | null;
 }
 
 /** Mirrors CourseGoalDto (StudyLife.Shared/Dtos.cs) - the raw row, not the metrics-derived
