@@ -1,0 +1,12 @@
+{
+  // Vitest loads the tests as ES modules, so they are type-checked as ES modules too.
+  // The extension code itself stays CommonJS (root tsconfig.json). fast-check 5 ships
+  // only an ES module build, which a CommonJS-typed test file cannot import (TS1479).
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true
+  },
+  "include": ["./**/*.ts", "../src/**/*.ts", "../src/**/*.tsx"]
+}
