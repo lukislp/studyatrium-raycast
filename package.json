@@ -114,7 +114,7 @@
     "build": "ray build",
     "dev": "ray develop",
     "lint": "ray lint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tests/tsconfig.json",
     "test": "vitest run"
   },
   "overrides": {
